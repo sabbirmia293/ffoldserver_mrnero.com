@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR. NERO | Official Download Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #080808;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .main-card {
+            width: 100%;
+            max-width: 400px;
+            background: #111;
+            border: 2px solid #ff0000;
+            border-radius: 25px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+        }
+        h1 { font-size: 35px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 5px; color: #fff; text-shadow: 2px 2px #ff0000; }
+        .sub-text { color: #ffd700; font-weight: bold; font-size: 14px; margin-bottom: 25px; display: block; }
+        
+        .status-box {
+            background: #fff;
+            color: #000;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .action-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .sub-btn { background: #ff0000; }
+        .like-btn { background: #1a1a1a; border-color: #333; }
+        
+        .step-btn { background: #222; opacity: 0.4; pointer-events: none; border-style: dashed; }
+        .step-1 { border-color: #007bff; }
+        .step-2 { border-color: #28a745; }
+        .step-3 { border-color: #dc3545; }
+        .step-4 { border-color: #ffc107; }
+
+        .tag { font-size: 10px; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 5px; color: #eee; }
+        hr { border: 0; border-top: 1px solid #333; margin: 25px 0; }
+        .unlocked { opacity: 1 !important; pointer-events: auto !important; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <h1>MR.NERO</h1>
+    <span class="sub-text">WATCH TUTORIAL</span>
+
+    <div id="msg" class="status-box">COMPLETE STEPS TO UNLOCK</div>
+
+    <a href="YOUR_YOUTUBE_CHANNEL_LINK" target="_blank" onclick="done('sub')" id="btn-sub" class="action-btn sub-btn">
+        SUBSCRIBE CHANNEL <span id="tag-sub" class="tag">REQUIRED</span>
+    </a>
+
+    <a href="https://youtu.be/HWPhcpJAMsI?si=FyIs2mo93UOaLJ0p" target="_blank" onclick="done('like')" id="btn-like" class="action-btn like-btn">
+        LIKE ON VIDEO <span id="tag-like" class="tag">REQUIRED</span>
+    </a>
+
+    <hr>
+
+    <div id="lock-container">
+        <a href="YOUR_DOWNLOAD_LINK" target="_blank" class="action-btn step-btn step-1">
+            DOWNLOAD OLD FF <span class="tag">STEP 1</span>
+        </a>
+
+        <a href="https://keys.barbosasmobile.com/dashboard" target="_blank" class="action-btn step-btn step-2">
+            KEY REDEEM (OLD FF) <span class="tag">STEP 2</span>
+        </a>
+
+        <a href="https://register.barbosasmobile.com/" target="_blank" class="action-btn step-btn step-3">
+            REGISTER ID (OLD FF) <span class="tag">STEP 3</span>
+        </a>
+
+        <a href="YOUR_NET_FIX_LINK" target="_blank" class="action-btn step-btn step-4">
+            NET PROBLEM FIX <span class="tag">STEP 4</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    let sub = false, like = false;
+    function done(type) {
+        if(type === 'sub') {
+            sub = true;
+            document.getElementById('btn-sub').style.background = '#28a745';
+            document.getElementById('tag-sub').innerText = 'DONE ✅';
+        }
+        if(type === 'like') {
+            like = true;
+            document.getElementById('btn-like').style.background = '#28a745';
+            document.getElementById('tag-like').innerText = 'DONE ✅';
+        }
+
+        if(sub && like) {
+            setTimeout(() => {
+                const btns = document.querySelectorAll('.step-btn');
+                btns.forEach(b => b.classList.add('unlocked'));
+                document.getElementById('msg').innerText = 'ALL LINKS UNLOCKED!';
+                document.getElementById('msg').style.background = '#ffd700';
+            }, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
